@@ -151,9 +151,9 @@ fi
 # ---------------------------------------------------------
 # 插件开关
 # ---------------------------------------------------------
-ADD_GECOOSAC=true       # gecoosac + luci-app-gecoosac：集客 AC 控制器（JS 增强版）
-ADD_HOMEPROXY=true      # luci-app-homeproxy（若上游 feeds 已用 immortalwrt/luci 则自动跳过防撞车）
-ADD_ZEROTIER_LUCI=true  # luci-app-zerotier（若上游 feeds 已用 immortalwrt/luci 则自动跳过防撞车）
+ADD_GECOOSAC=false      # gecoosac + luci-app-gecoosac：集客 AC 控制器（定制版关闭）
+ADD_HOMEPROXY=false     # luci-app-homeproxy（定制版关闭）
+ADD_ZEROTIER_LUCI=false # luci-app-zerotier（定制版关闭）
 
 ADD_PASSWALL2=false     # luci-app-passwall2
 ADD_OPENCLASH=false     # luci-app-openclash ⚠ 依赖 Ruby/Rust，编译极慢
@@ -310,6 +310,22 @@ if [ "$USES_IMMORTAL_LUCI" != "true" ]; then
     exit 1
   fi
 fi
+
+# ---------------------------------------------------------
+# 定制：luci-theme-carbon 主题（mrjoechen/luci-theme-carbon，main 分支）
+#   仓库根目录即标准 OpenWrt 包目录，直接放到 package/custom/luci-theme-carbon。
+#   需要 ucode-based LuCI（OpenWrt/ImmortalWrt 23.05+），本源码树满足。
+# ---------------------------------------------------------
+if ! clone https://github.com/mrjoechen/luci-theme-carbon.git "$PKG_DIR/luci-theme-carbon" main; then
+  echo "::error::luci-theme-carbon 拉取失败"
+  exit 1
+fi
+if [ ! -f "$PKG_DIR/luci-theme-carbon/Makefile" ]; then
+  echo "::error::$PKG_DIR/luci-theme-carbon/Makefile 不存在，包无法被索引"
+  exit 1
+fi
+rm -rf "$PKG_DIR/luci-theme-carbon/.git"
+echo "✅ 已就绪: luci-theme-carbon（默认主题设置见 diy-part2.sh）"
 
 echo "=========================================="
 echo "diy-part1.sh 完成"
