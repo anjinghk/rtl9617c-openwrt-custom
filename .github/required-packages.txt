@@ -20,17 +20,17 @@ luci-app-rtl9617c-pe
 
 # ---------------------------------------------------------------
 # for-zhangbin 插件组合
-luci-app-frpc
-frpc
-luci-app-zerotier
-zerotier
-luci-app-homeproxy
+!luci-app-frpc
+!frpc
+!luci-app-zerotier
+!zerotier
+!luci-app-homeproxy
 sing-box-tiny
 
 # 集客 AC：两个目录必须同时在（luci 界面的 LUCI_DEPENDS 依赖 gecoosac
 # 及其 PROVIDES），漏一个依赖就解析失败 → 整包被静默剔除
-luci-app-gecoosac
-gecoosac
+!luci-app-gecoosac
+!gecoosac
 openssl-util
 coreutils-timeout
 
@@ -59,7 +59,8 @@ luci
 uhttpd
 uhttpd-mod-ubus
 luci-mod-system
-luci-theme-argon
+!luci-theme-argon
+luci-theme-carbon
 luci-i18n-base-zh-cn
 luci-i18n-firewall-zh-cn
 luci-i18n-package-manager-zh-cn
@@ -70,9 +71,9 @@ ucode-mod-lua
 !dnsmasq_full_ipset
 dnsmasq
 ip-full
-luci-i18n-frpc-zh-cn
-luci-i18n-zerotier-zh-cn
-luci-i18n-homeproxy-zh-cn
+!luci-i18n-frpc-zh-cn
+!luci-i18n-zerotier-zh-cn
+!luci-i18n-homeproxy-zh-cn
 luci-app-upnp
 luci-i18n-upnp-zh-cn
 kmod-nft-bridge
