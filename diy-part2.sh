@@ -36,6 +36,25 @@ else
 fi
 
 # ---------------------------------------------------------
+# 1b. 定制：把 luci-theme-carbon 设为默认主题
+#   用 uci-defaults 脚本，固件首次开机自动生成 /etc/config/luci 后执行，
+#   把 mediaurlbase 指向 /luci-static/carbon（覆盖上游 argon 默认值）。
+#   uci-defaults 执行后会被系统自动删除，属一次性生效，幂等安全。
+# ---------------------------------------------------------
+UCD_DIR="package/base-files/files/etc/uci-defaults"
+mkdir -p "$UCD_DIR"
+cat > "$UCD_DIR/99-set-carbon-theme" <<'UCEOF'
+#!/bin/sh
+# 设置 luci-theme-carbon 为默认主题
+[ -f /etc/config/luci ] || exit 0
+uci set luci.main.mediaurlbase='/luci-static/carbon'
+uci commit luci
+exit 0
+UCEOF
+chmod +x "$UCD_DIR/99-set-carbon-theme"
+echo "✅ 已加入 uci-defaults/99-set-carbon-theme（默认主题 -> carbon）"
+
+# ---------------------------------------------------------
 # 2. 校验 IPTV 列表已随 files/ 带入
 #    workflow 在上一步已执行 `mv files openwrt/files`，OpenWrt 构建系统会把
 #    files/ 的内容原样覆盖进 rootfs。这里只做存在性与内容校验，出问题早报错。
